@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Algebra — Unit 4 Hard-Mode Practice Test</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --card-hover: #1f242e;
+      --border: #2a303d;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --amber: #f59e0b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 17, 21, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .title-group p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .score-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--card-hover);
+      border-color: #3d4658;
+    }
+
+    .progress-track {
+      height: 3px;
+      background: var(--border);
+      width: 100%;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    details.cheat-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+    }
+
+    details.cheat-bar summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+    }
+
+    .cheat-grid {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px 16px;
+      color: var(--muted);
+    }
+
+    .cheat-grid strong { color: var(--text); }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+
+    .q-card.is-correct { border-color: rgba(34, 197, 94, 0.5); }
+    .q-card.is-wrong   { border-color: rgba(239, 68, 68, 0.5); }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .q-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .q-prompt {
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+
+    .q-math-block {
+      margin: 10px 0 4px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .options.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #12151b;
+      color: var(--text);
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.06s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: var(--card-hover);
+      border-color: #465066;
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.995);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .opt-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+    }
+
+    .opt-btn.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .opt-btn.dimmed {
+      opacity: 0.45;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+
+    .feedback.right {
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .feedback.wrong {
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .feedback.right .feedback-title { color: var(--green); }
+    .feedback.wrong .feedback-title { color: #f87171; }
+
+    .summary-banner {
+      display: none;
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      text-align: center;
+    }
+
+    .summary-banner.show { display: block; }
+
+    .summary-banner h2 {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+    }
+
+    .summary-banner p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .summary-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1220;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #93c5fd;
+      border-color: #93c5fd;
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="title-group">
+        <h1>Unit 4 Hard-Mode Practice Test</h1>
+        <p>College Algebra (MAC1105) · Sections 4.2 – 4.5</p>
+      </div>
+      <div class="score-controls">
+        <span id="scorePill" class="score-pill">0 / 12</span>
+        <button id="resetBtn" class="btn" type="button">Reset</button>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <main>
+    <details class="cheat-bar">
+      <summary>TI-84 Plus CE &amp; Quick Rules Cheat Bar</summary>
+      <div class="cheat-grid">
+        <div><strong>Fraction bar:</strong> <code>ALPHA</code> → <code>Y=</code> → <code>1: n/d</code></div>
+        <div><strong>Any-base log:</strong> <code>ALPHA</code> → <code>WINDOW</code> → <code>5: logBASE(</code></div>
+        <div><strong>Check MC choices:</strong> Type choice → <code>STO→</code> <code>X</code> → plug into equation</div>
+        <div><strong>Expand / Condense:</strong> <code>+</code> = TOP, <code>−</code> = BOTTOM</div>
+        <div><strong>Log Equations:</strong> ALWAYS check domain (inside &gt; 0)</div>
+        <div><strong>Half-Life:</strong> <code>k = ln(0.5)/HL</code>, then <code>t = ln(A/A₀)/k</code></div>
+      </div>
+    </details>
+
+    <div id="quizContainer"></div>
+
+    <div id="summaryBanner" class="summary-banner">
+      <h2 id="summaryTitle"></h2>
+      <p id="summaryText"></p>
+      <div class="summary-actions">
+        <button id="retryMissedBtn" class="btn btn-primary" type="button">Retry Missed Only</button>
+        <button id="restartAllBtn" class="btn" type="button">Restart Full Test</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        section: "4.2 · Domain",
+        prompt: "Find the domain of the logarithmic function:",
+        math: "f(x) = \\ln(x^2 - 5x - 14)",
+        twoCol: true,
+        options: [
+          { letter: "A", tex: "(-2, 7)" },
+          { letter: "B", tex: "(-\\infty, -2) \\cup (7, \\infty)" },
+          { letter: "C", tex: "(7, \\infty)" },
+          { letter: "D", tex: "(-\\infty, -2) \\cup (-2, \\infty)" }
+        ],
+        answer: "B",
+        explanation: "Set the inside > 0: $x^2 - 5x - 14 > 0 \\implies (x - 7)(x + 2) > 0$. Since the parabola opens up, it is positive outside the roots $-2$ and $7$: $(-\\infty, -2) \\cup (7, \\infty)$."
+      },
+      {
+        id: 2,
+        section: "4.2 · Domain",
+        prompt: "Find the domain of the logarithmic function:",
+        math: "f(x) = \\log_4(x + 6)^2",
+        twoCol: true,
+        options: [
+          { letter: "A", tex: "(-6, \\infty)" },
+          { letter: "B", tex: "(-\\infty, 6) \\cup (6, \\infty)" },
+          { letter: "C", tex: "(-\\infty, -6) \\cup (-6, \\infty)" },
+          { letter: "D", tex: "(-\\infty, \\infty)" }
+        ],
+        answer: "C",
+        explanation: "A square $(x + 6)^2$ is positive for EVERY real number except where it equals $0$ ($x = -6$). So the domain is $(-\\infty, -6) \\cup (-6, \\infty)$."
+      },
+      {
+        id: 3,
+        section: "4.2 · Evaluate",
+        prompt: "Evaluate without a calculator:",
+        math: "\\log_{27}\\!\\left(\\frac{1}{\\sqrt{3}}\\right)",
+        twoCol: true,
+        options: [
+          { letter: "A", tex: "-\\frac{1}{6}" },
+          { letter: "B", tex: "-\\frac{1}{3}" },
+          { letter: "C", tex: "\\frac{1}{6}" },
+          { letter: "D", tex: "-\\frac{3}{2}" }
+        ],
+        answer: "A",
+        explanation: "Set $27^y = \\frac{1}{\\sqrt{3}}$. Rewrite both in base 3: $(3^3)^y = 3^{-1/2} \\implies 3y = -\\frac{1}{2} \\implies y = -\\frac{1}{6}$."
+      },
+      {
+        id: 4,
+        section: "4.3 · Expand",
+        prompt: "Expand and simplify completely:",
+        math: "\\log\\left[\\frac{10x^5\\sqrt[3]{2 - x}}{9(x + 3)^4}\\right]",
+        twoCol: false,
+        options: [
+          { letter: "A", tex: "1 + 5\\log x + \\frac{1}{3}\\log(2 - x) - \\log 9 + 4\\log(x + 3)" },
+          { letter: "B", tex: "\\log 10 + 5\\log x + 3\\log(2 - x) - \\log 9 - 4\\log(x + 3)" },
+          { letter: "C", tex: "1 + 5\\log x + \\frac{1}{3}\\log(2 - x) - \\log 9 - 4\\log(x + 3)" },
+          { letter: "D", tex: "10 + 5\\log x + \\frac{1}{3}\\log(2 - x) - \\log 9 - 4\\log(x + 3)" }
+        ],
+        answer: "C",
+        explanation: "Remember $\\log 10 = 1$, $\\sqrt[3]{2 - x} = (2 - x)^{1/3}$, and BOTH denominator factors ($9$ and $(x+3)^4$) get a minus sign: $1 + 5\\log x + \\frac{1}{3}\\log(2 - x) - \\log 9 - 4\\log(x + 3)$."
+      },
+      {
+        id: 5,
+        section: "4.3 · Condense",
+        prompt: "Condense to a single logarithm (watch the minus sign in front of the parentheses!):",
+        math: "3\\log_a m - \\frac{1}{2}\\big(\\log_a n + \\log_a p\\big)",
+        twoCol: true,
+        options: [
+          { letter: "A", tex: "\\log_a\\!\\left(\\frac{m^3\\sqrt{p}}{\\sqrt{n}}\\right)" },
+          { letter: "B", tex: "\\log_a\\!\\left(\\frac{m^3}{\\sqrt{np}}\\right)" },
+          { letter: "C", tex: "\\log_a\\!\\left(\\frac{3m}{\\sqrt{np}}\\right)" },
+          { letter: "D", tex: "\\log_a\\!\\left(\\frac{m^3}{n^2 p^2}\\right)" }
+        ],
+        answer: "B",
+        explanation: "Distribute $-\\frac{1}{2}$ first: $3\\log_a m - \\frac{1}{2}\\log_a n - \\frac{1}{2}\\log_a p$. Both $n$ and $p$ have a minus sign, so both go on the bottom under a square root: $\\log_a\\left(\\frac{m^3}{\\sqrt{np}}\\right)$."
+      },
+      {
+        id: 6,
+        section: "4.4 · Like Bases",
+        prompt: "Solve the exponential equation:",
+        math: "243^x = \\frac{1}{\\sqrt{9}}",
+        twoCol: true,
+        options: [
+          { letter: "A", tex: "\\left\\{-\\frac{1}{10}\\right\\}" },
+          { letter: "B", tex: "\\left\\{\\frac{1}{5}\\right\\}" },
+          { letter: "C", tex: "\\{-5\\}" },
+          { letter: "D", tex: "\\left\\{-\\frac{1}{5}\\right\\}" }
+        ],
+        answer: "D",
+        explanation: "Simplify $\\frac{1}{\\sqrt{9}} = \\frac{1}{3} = 3^{-1}$ and $243 = 3^5$. Then $3^{5x} = 3^{-1} \\implies 5x = -1 \\implies x = -\\frac{1}{5}$. (TI-84 shortcut: <code>ln(1/3)/ln(243)</code> → <code>MATH ▶Frac</code>!)"
+      },
+      {
+        id: 7,
+        section: "4.4 · x on Both Sides",
+        prompt: "Solve and express the exact solution set in terms of natural logarithms:",
+        math: "5^{x + 3} = 4^{2x + 1}",
+        twoCol: true,
+        options: [
+          { letter: "A", tex: "\\left\\{\\frac{3\\ln 5 - \\ln 4}{2\\ln 4 - \\ln 5}\\right\\}" },
+          { letter: "B", tex: "\\left\\{\\frac{3\\ln 5 + \\ln 4}{2\\ln 4 - \\ln 5}\\right\\}" },
+          { letter: "C", tex: "\\left\\{\\frac{\\ln 4 - 3\\ln 5}{2\\ln 4 - \\ln 5}\\right\\}" },
+          { letter: "D", tex: "\\left\\{\\frac{3\\ln 5 - \\ln 4}{2\\ln 4 + \\ln 5}\\right\\}" }
+        ],
+        answer: "A",
+        explanation: "Take $\\ln$ of both sides: $(x+3)\\ln 5 = (2x+1)\\ln 4 \\implies x\\ln 5 + 3\\ln 5 = 2x\\ln 4 + \\ln 4$. Move $x$'s to the right and plain logs to the left: $3\\ln 5 - \\ln 4 = x(2\\ln 4 - \\ln 5) \\implies x = \\frac{3\\ln 5 - \\ln 4}{2\\ln 4 - \\ln 5}$."
+      },
+      {
+        id: 8,
+        section: "4.4 · Quadratic e²ˣ",
+        prompt: "Solve and round to two decimal places:",
+        math: "e^{2x} - 5e^x + 6 = 0",
+        twoCol: true,
+        options: [
+          { letter: "A", tex: "0.69" },
+          { letter: "B", tex: "1.10" },
+          { letter: "C", tex: "0.69, \\; 1.10" },
+          { letter: "D", tex: "2, \\; 3" }
+        ],
+        answer: "C",
+        explanation: "Factor as $(e^x - 2)(e^x - 3) = 0 \\implies e^x = 2$ or $e^x = 3$. BOTH are positive, so BOTH are valid! Take $\\ln$: $x = \\ln 2 \\approx 0.69$ and $x = \\ln 3 \\approx 1.10$."
+      },
+      {
+        id: 9,
+        section: "4.4 · Log Equation",
+        prompt: "Solve and give the exact answer:",
+        math: "\\ln\\sqrt{x + 5} = 4",
+        twoCol: true,
+        options: [
+          { letter: "A", tex: "\\{e^4 - 5\\}" },
+          { letter: "B", tex: "\\{e^8 - 5\\}" },
+          { letter: "C", tex: "\\{e^8 + 5\\}" },
+          { letter: "D", tex: "\\left\\{\\frac{e^4}{2} - 5\\right\\}" }
+        ],
+        answer: "B",
+        explanation: "Rewrite in exponential form: $e^4 = \\sqrt{x + 5}$. Square both sides: $(e^4)^2 = x + 5 \\implies e^8 = x + 5 \\implies x = e^8 - 5$."
+      },
+      {
+        id: 10,
+        section: "4.4 · Domain Trap",
+        prompt: "Solve (remember to check domain in the original equation!):",
+        math: "\\ln(x - 4) + \\ln(x + 2) = \\ln(x - 8)",
+        twoCol: true,
+        options: [
+          { letter: "A", tex: "\\{0, 3\\}" },
+          { letter: "B", tex: "\\{3\\}" },
+          { letter: "C", tex: "\\{0\\}" },
+          { letter: "D", tex: "\\varnothing" }
+        ],
+        answer: "D",
+        explanation: "Condense and drop logs: $(x-4)(x+2) = x - 8 \\implies x^2 - 2x - 8 = x - 8 \\implies x^2 - 3x = 0 \\implies x = 0, 3$. Plugging in BOTH $0$ and $3$ makes $\\ln(x - 4)$ and $\\ln(x - 8)$ negative, so reject both → $\\varnothing$!"
+      },
+      {
+        id: 11,
+        section: "4.4 · Compound Interest",
+        prompt: "How long, to the nearest tenth of a year, will it take $5,000 to earn $900 in interest at 7.2% annual interest compounded monthly?",
+        math: "A = P\\left(1 + \\frac{r}{n}\\right)^{nt}",
+        twoCol: true,
+        options: [
+          { letter: "A", tex: "2.3\\text{ years}" },
+          { letter: "B", tex: "1.9\\text{ years}" },
+          { letter: "C", tex: "2.8\\text{ years}" },
+          { letter: "D", tex: "23.9\\text{ years}" }
+        ],
+        answer: "A",
+        explanation: "\"Earn &#36;900 interest\" means $A = 5000 + 900 = 5900$. Plug in $r = 0.072$, $n = 12$: $5900 = 5000(1.006)^{12t} \\implies 1.18 = (1.006)^{12t} \\implies t = \\frac{\\ln(1.18)}{12\\ln(1.006)} \\approx 2.3\\text{ years}$."
+      },
+      {
+        id: 12,
+        section: "4.5 · Half-Life Decay",
+        prompt: "A radioactive isotope has a half-life of 42 years. If a sample starts at 80 grams, how many years will it take to decay to 15 grams? (Round to the nearest tenth.)",
+        math: "A = A_0 e^{kt}",
+        twoCol: true,
+        options: [
+          { letter: "A", tex: "67.2\\text{ years}" },
+          { letter: "B", tex: "84.0\\text{ years}" },
+          { letter: "C", tex: "101.4\\text{ years}" },
+          { letter: "D", tex: "224.0\\text{ years}" }
+        ],
+        answer: "C",
+        explanation: "Step 1: Find $k$ from half-life: $k = \\frac{\\ln(0.5)}{42} \\approx -0.016504$. Step 2: $15 = 80e^{kt} \\implies \\frac{15}{80} = e^{kt} \\implies t = \\frac{\\ln(15/80)}{k} \\approx 101.4\\text{ years}$."
+      }
+    ];
+
+    let activeList = [...QUESTIONS];
+    let state = {}; // id -> chosen letter
+
+    function renderInlineMath(str) {
+      return str.replace(/\$([^$]+)\$/g, (_, tex) => {
+        try {
+          return katex.renderToString(tex, { throwOnError: false });
+        } catch {
+          return tex;
+        }
+      });
+    }
+
+    function renderTex(tex, displayMode = false) {
+      try {
+        return katex.renderToString(tex, { displayMode, throwOnError: false });
+      } catch {
+        return tex;
+      }
+    }
+
+    function updateHeader() {
+      const total = activeList.length;
+      const answered = activeList.filter(q => state[q.id]).length;
+      const correct = activeList.filter(q => state[q.id] === q.answer).length;
+
+      document.getElementById("scorePill").textContent = `${correct} / ${total}`;
+      document.getElementById("progressFill").style.width = `${(answered / total) * 100}%`;
+
+      const banner = document.getElementById("summaryBanner");
+      if (answered === total) {
+        const pct = Math.round((correct / total) * 100);
+        document.getElementById("summaryTitle").textContent = `Finished! ${correct} / ${total} (${pct}%)`;
+        const missed = total - correct;
+        document.getElementById("summaryText").textContent =
+          missed === 0
+            ? "100% sweep on Hard Mode — you are completely ready to crush Test #4!"
+            : `You missed ${missed} question${missed === 1 ? "" : "s"}. Hit "Retry Missed Only" to lock those in!`;
+        document.getElementById("retryMissedBtn").style.display = missed > 0 ? "inline-block" : "none";
+        banner.classList.add("show");
+      } else {
+        banner.classList.remove("show");
+      }
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+
+      activeList.forEach((q, idx) => {
+        const card = document.createElement("section");
+        card.className = "q-card";
+        card.id = `q-card-${q.id}`;
+
+        const meta = document.createElement("div");
+        meta.className = "q-meta";
+        meta.innerHTML = `<span class="q-num">Question ${idx + 1} of ${activeList.length}</span><span class="tag">${q.section}</span>`;
+        card.appendChild(meta);
+
+        const prompt = document.createElement("div");
+        prompt.className = "q-prompt";
+        prompt.innerHTML = `<div>${q.prompt}</div><div class="q-math-block">${renderTex(q.math, true)}</div>`;
+        card.appendChild(prompt);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options" + (q.twoCol ? " two-col" : "");
+
+        q.options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.dataset.letter = opt.letter;
+          btn.innerHTML = `<span class="opt-letter">${opt.letter}</span><span>${renderTex(opt.tex, false)}</span>`;
+          btn.addEventListener("click", () => handleSelect(q, opt.letter, card));
+          optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optsDiv);
+
+        const fb = document.createElement("div");
+        fb.className = "feedback";
+        fb.id = `fb-${q.id}`;
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+
+      updateHeader();
+    }
+
+    function handleSelect(q, chosen, card) {
+      if (state[q.id]) return;
+      state[q.id] = chosen;
+      const isRight = chosen === q.answer;
+
+      card.classList.add(isRight ? "is-correct" : "is-wrong");
+
+      const buttons = card.querySelectorAll(".opt-btn");
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        const l = btn.dataset.letter;
+        if (l === q.answer) {
+          btn.classList.add("correct");
+        } else if (l === chosen && !isRight) {
+          btn.classList.add("wrong");
+        } else {
+          btn.classList.add("dimmed");
+        }
+      });
+
+      const fb = card.querySelector(`#fb-${q.id}`);
+      fb.classList.add("show", isRight ? "right" : "wrong");
+      fb.innerHTML = `
+        <div class="feedback-title">${isRight ? "Correct!" : `Not quite — correct answer is ${q.answer}`}</div>
+        <div>${renderInlineMath(q.explanation)}</div>
+      `;
+
+      updateHeader();
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      activeList = [...QUESTIONS];
+      state = {};
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("restartAllBtn").addEventListener("click", () => {
+      activeList = [...QUESTIONS];
+      state = {};
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("retryMissedBtn").addEventListener("click", () => {
+      activeList = activeList.filter(q => state[q.id] !== q.answer);
+      state = {};
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const waitForKatex = setInterval(() => {
+        if (window.katex) {
+          clearInterval(waitForKatex);
+          renderQuiz();
+        }
+      }, 30);
+    });
+  </script>
+</body>
+</html>
